@@ -292,7 +292,7 @@ def get_analytical_linear_model_prior_kl_fn(
     weights_biases = weights @ biases
     chex.assert_equal(len(weights_biases), index_dim)
     proj_biases_norm = weights_biases @ w_sq_inv @ weights_biases.T
-    return 0.5  / num_samples * (sigma_u_trace - index_dim - sigma_u_log_det
+    return 0.5  / num_samples * (sigma_u_trace - index_dim - sigma_u_log_det  # pyrefly: ignore[bad-return]
                                  + proj_biases_norm / sigma_0**2)
 
   return model_prior_kl_fn
