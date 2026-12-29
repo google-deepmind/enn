@@ -78,7 +78,7 @@ class MetricsTest(parameterized.TestCase):
     # Make sure not huge NLL
     new_calc = metrics.make_nll_polyadic_calculator(10, 2)
     new_nll = new_calc(logits, labels)
-    assert np.isfinite(jnp.abs(new_nll))
+    assert np.isfinite(jnp.abs(new_nll))  # pyrefly: ignore[no-matching-overload]
 
   @parameterized.product(
       seed=[1000],
